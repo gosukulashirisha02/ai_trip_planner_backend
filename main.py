@@ -10,6 +10,11 @@ import os
 import requests
 
 
+
+
+
+
+
 client = TavilyClient(
     api_key=os.getenv("TAVILY_API_KEY")
 )
@@ -71,6 +76,9 @@ agent=create_agent(
     ]
 )
 
+@app.get("/") 
+def home(): 
+    return{ "msg":"backend running successfully" }
 
 @app.post("/tool_calling")
 def incoming_weather_params(
